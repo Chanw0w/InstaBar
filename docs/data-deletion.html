@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InstaBar — Data Deletion Instructions</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; line-height: 1.6; color: #1c1c22; }
+  header { background: linear-gradient(-50deg, #5c4de8, #9433eb, #ed479a, #fc8c59);
+           color: #fff; border-radius: 14px; padding: 28px 24px; margin-bottom: 28px; }
+  header h1 { margin: 0 0 6px; font-size: 1.6rem; }
+  header p { margin: 0; opacity: .92; }
+  h2 { font-size: 1.15rem; margin-top: 30px; border-bottom: 1px solid #e6e6ee; padding-bottom: 6px; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 6px 0; }
+  code { background: #f2f2f7; padding: 1px 6px; border-radius: 5px; font-size: .92em; }
+  a { color: #5c4de8; }
+  .muted { color: #666; font-size: .92em; }
+</style>
+</head>
+<body>
+<header>
+  <h1>InstaBar — Data Deletion Instructions</h1>
+  <p>Effective December 14, 2026</p>
+</header>
+
+<p>InstaBar runs entirely on your Mac and has <strong>no server</strong>: nothing about you
+is stored on our end. Deleting your data is therefore done in two places — revoking the
+app's access to your Facebook/Instagram account, and removing the local files. Follow as
+many of the steps below as apply to you.</p>
+
+<h2>1. Remove InstaBar from your Facebook / Instagram apps</h2>
+<ol>
+  <li>Open <a href="https://www.facebook.com/settings?tab=apps">facebook.com/settings?tab=apps</a>
+      (Apps and Websites).</li>
+  <li>Find <strong>InstaBar</strong> and click <strong>Remove</strong>, then confirm.</li>
+  <li>This revokes the access token immediately, so the app can no longer read or write
+      anything on your account. Meta's removal flow also lets you request deletion of the
+      data the platform shared with the app; InstaBar holds no server-side copy of that
+      data, so nothing further exists on our side to delete.</li>
+</ol>
+
+<h2>2. Delete the local data on your Mac</h2>
+<ol>
+  <li>Quit InstaBar (menu-bar icon → <strong>Quit</strong>, or <kbd>⌘Q</kbd>).</li>
+  <li>Delete <code>/Applications/InstaBar.app</code>.</li>
+  <li>Delete the folder <code>~/Library/Application Support/InstaBar/</code> — it contains
+      your token (<code>.token</code>), settings, scheduled posts, saved replies, hashtag
+      sets, and Discover watch list. In Finder press <kbd>⌘⇧G</kbd>, paste that path, press
+      Return, then move the folder to the Trash.</li>
+  <li>Optional: if you ever see an entry named <code>com.insta.bar</code> in Keychain
+      Access (search "insta"), select it and press <kbd>Delete</kbd>.</li>
+</ol>
+<p>After these steps, no copy of your data remains on your computer.</p>
+
+<h2>3. Email us (optional assistance or confirmation)</h2>
+<p>Email <a href="mailto:theaussiefounder@gmail.com?subject=Data%20deletion%20request">theaussiefounder@gmail.com</a>
+with the subject <strong>"Data deletion request"</strong> if you would like help performing
+the steps above or written confirmation. We reply and confirm completion within 7 days.</p>
+
+<p class="muted">Last updated December 14, 2026 · InstaBar ·
+<a href="privacy-policy.html">Privacy Policy</a> ·
+<a href="mailto:theaussiefounder@gmail.com">theaussiefounder@gmail.com</a></p>
+</body>
+</html>

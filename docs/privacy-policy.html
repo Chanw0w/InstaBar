@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InstaBar — Privacy Policy</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; line-height: 1.6; color: #1c1c22; }
+  header { background: linear-gradient(-50deg, #5c4de8, #9433eb, #ed479a, #fc8c59);
+           color: #fff; border-radius: 14px; padding: 28px 24px; margin-bottom: 28px; }
+  header h1 { margin: 0 0 6px; font-size: 1.6rem; }
+  header p { margin: 0; opacity: .92; }
+  h2 { font-size: 1.15rem; margin-top: 30px; border-bottom: 1px solid #e6e6ee; padding-bottom: 6px; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { background: #f2f2f7; padding: 1px 6px; border-radius: 5px; font-size: .92em; }
+  a { color: #5c4de8; }
+  .muted { color: #666; font-size: .92em; }
+</style>
+</head>
+<body>
+<header>
+  <h1>InstaBar — Privacy Policy</h1>
+  <p>Effective December 14, 2026</p>
+</header>
+
+<p>InstaBar ("the app") is a native macOS application that helps you manage your own
+Instagram Business or Creator account: scheduling and publishing posts, viewing analytics,
+researching hashtags, and reading and replying to comments and direct messages. This policy
+explains what data the app touches, where that data lives, and how to delete it.</p>
+
+<h2>1. Contact</h2>
+<p>Questions, access requests, or deletion requests:
+<a href="mailto:theaussiefounder@gmail.com">theaussiefounder@gmail.com</a>.</p>
+
+<h2>2. What data the app accesses</h2>
+<p>InstaBar talks directly to Meta's official Graph API (<code>graph.facebook.com</code>)
+using an access token you provide. <strong>The app has no backend server</strong> — your data
+is never sent to any other server, service, or third party. Depending on the permissions you
+grant, it reads only the following, all of it belonging to your own account:</p>
+<ul>
+  <li><strong>Pages you manage</strong> — Page name and ID
+      (<code>pages_show_list</code>, <code>pages_read_engagement</code>), used to locate your
+      linked Instagram account.</li>
+  <li><strong>Your Instagram profile and media</strong> — username, account type, your existing
+      posts, captions, images, timestamps, and like/comment counts
+      (<code>instagram_basic</code>), shown in the Posts and Inbox features.</li>
+  <li><strong>Insights</strong> — reach, impressions, profile views, link clicks, and follower
+      trends for your own account (<code>instagram_manage_insights</code>), shown in Analytics.</li>
+  <li><strong>Comments on your media</strong> — which you can read, reply to, hide, or delete
+      (<code>instagram_manage_comments</code>), shown in the Reply inbox.</li>
+  <li><strong>Direct messages</strong> — conversations with people who have messaged you,
+      which you can read and reply to (<code>instagram_manage_messages</code>), shown in the
+      Reply inbox.</li>
+  <li><strong>Content you choose to publish</strong> — photos, carousels, Reels, videos, and
+      Stories you schedule (<code>instagram_content_publish</code>).</li>
+</ul>
+<p>Hashtag research uses Meta's official hashtag search endpoints and reads only public
+hashtag media; the Discover watch list stores usernames you collect, for your own manual
+follow-up in the Instagram app. The app performs no automated following, no outreach to
+strangers, and no engagement automation.</p>
+
+<h2>3. What the app stores, and where</h2>
+<p>Everything is stored <strong>locally on your Mac</strong>, in
+<code>~/Library/Application Support/InstaBar/</code>:</p>
+<ul>
+  <li><code>.token</code> — your access token, in a file with permissions <code>0600</code>
+      (readable only by your macOS user account).</li>
+  <li><code>state.json</code> — your settings, scheduled posts, saved replies, hashtag sets,
+      and Discover watch list, also <code>0600</code>.</li>
+</ul>
+<p>There are no user accounts, no servers, no analytics SDKs, no trackers, no cookies, and no
+advertising. Your data is never sold, rented, shared, or transmitted anywhere except to
+Meta's own API endpoints when you use a feature.</p>
+
+<h2>4. How long data is kept</h2>
+<p>Your data stays on your Mac until you delete it — the app keeps no copy anywhere else.
+Your Meta access token expires after 60 days unless you refresh it by re-running Connect in
+Settings; revoking access (section 5) invalidates it immediately on Meta's side.</p>
+
+<h2>5. Your rights: access, correction, and deletion</h2>
+<p>Because all data is local, you are in direct control:</p>
+<ul>
+  <li><strong>Access</strong> — everything the app displays is fetched live from your
+      account, and the raw stored files sit in the folder above (<code>state.json</code> is
+      plain JSON and opens in any text editor).</li>
+  <li><strong>Correction</strong> — edit anything in the app's Settings, or the files directly.</li>
+  <li><strong>Deletion</strong> — follow the
+      <a href="data-deletion.html">data deletion instructions</a>, or email us and we will
+      assist you and confirm completion.</li>
+</ul>
+
+<h2>6. Children's privacy</h2>
+<p>The app is not directed at children under 13, and no data is knowingly collected from
+them. Instagram's own minimum age requirements apply to account access.</p>
+
+<h2>7. Changes to this policy</h2>
+<p>If this policy changes, the updated version is published at this same URL with a revised
+effective date.</p>
+
+<h2>8. Relationship with Meta</h2>
+<p>InstaBar is an independent tool and is not affiliated with, endorsed by, or operated by
+Meta Platforms, Inc. Your use of the app is also subject to Meta's
+<a href="https://www.facebook.com/legal/terms/">Terms of Service</a> and
+<a href="https://www.facebook.com/privacy/policy/">Privacy Policy</a> governing the
+Instagram Graph API.</p>
+
+<p class="muted">InstaBar · contact:
+<a href="mailto:theaussiefounder@gmail.com">theaussiefounder@gmail.com</a></p>
+</body>
+</html>
