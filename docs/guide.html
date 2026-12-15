@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InstaBar — User Guide</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         max-width: 980px; margin: 0 auto; padding: 32px 20px 72px; line-height: 1.65; color: #1c1c22; }
+  .hero { background: linear-gradient(-50deg, #5c4de8, #9433eb, #ed479a, #fc8c59);
+          color: #fff; border-radius: 14px; padding: 30px 26px; margin-bottom: 22px; }
+  .hero h1 { margin: 0 0 6px; font-size: 1.7rem; }
+  .hero p { margin: 0; opacity: .93; }
+  a { color: #5c4de8; }
+  h2 { margin-top: 46px; padding-top: 10px; border-top: 1px solid #ececf2; font-size: 1.3rem; }
+  h3 { margin-top: 28px; font-size: 1.05rem; }
+  li { margin: 6px 0; }
+  code { background: #f2f2f7; border-radius: 5px; padding: 1px 6px; font-size: .9em;
+         font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; padding: 0; list-style: none; }
+  .toc a { display: inline-block; background: #f2f2f7; border-radius: 999px; padding: 6px 14px;
+           text-decoration: none; color: #3a3a45; font-size: .92rem; }
+  .toc a:hover { background: #e6e3fb; color: #5c4de8; }
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin: 18px 0; padding: 0; list-style: none; }
+  .flow li { flex: 1 1 150px; margin: 0; background: #f7f7fb; border: 1px solid #e6e6ee;
+             border-radius: 12px; padding: 12px 14px; position: relative; font-size: .9rem; }
+  .flow li b { display: block; font-size: .95rem; margin-bottom: 4px; }
+  .flow li::before { content: attr(data-n); display: inline-flex; align-items: center; justify-content: center;
+                     width: 22px; height: 22px; border-radius: 50%; background: #5c4de8; color: #fff;
+                     font-size: .78rem; font-weight: 700; margin-bottom: 8px; }
+  .steps { counter-reset: st; padding-left: 0; list-style: none; }
+  .steps li { counter-increment: st; position: relative; padding: 4px 0 14px 42px; margin: 0; }
+  .steps li::before { content: counter(st); position: absolute; left: 0; top: 4px;
+                      width: 26px; height: 26px; border-radius: 50%; background: #5c4de8; color: #fff;
+                      font-size: .85rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  figure { margin: 20px 0; }
+  figure img { width: 100%; height: auto; display: block; border: 1px solid #e2e2ea;
+               border-radius: 12px; box-shadow: 0 8px 28px rgba(30,20,80,.10); background: #fff; }
+  figcaption { font-size: .88rem; color: #6b6b78; margin-top: 8px; text-align: center; }
+  .callout { border-left: 4px solid #5c4de8; background: #f4f2ff; border-radius: 0 10px 10px 0;
+             padding: 12px 16px; margin: 18px 0; font-size: .95rem; }
+  .callout.warn { border-left-color: #e0483d; background: #fdf1f0; }
+  .callout.ok { border-left-color: #1fa463; background: #effaf4; }
+  table { border-collapse: collapse; width: 100%; margin: 18px 0; font-size: .93rem; }
+  th, td { border: 1px solid #e2e2ea; padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: #f4f4f9; }
+  td code { white-space: nowrap; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 18px 0; }
+  .card { background: #f7f7fb; border: 1px solid #e6e6ee; border-radius: 12px; padding: 14px 16px; font-size: .92rem; }
+  .card b { display: block; font-size: 1rem; margin-bottom: 4px; }
+  kbd { background: #fff; border: 1px solid #d5d5de; border-bottom-width: 2px; border-radius: 6px;
+        padding: 1px 7px; font-size: .85em; font-family: inherit; }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid #ececf2;
+           font-size: .88rem; color: #6b6b78; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>InstaBar — User Guide</h1>
+  <p>Visual how-tos for every tab, from first-time setup to publishing, analytics, and reply management — for your own Instagram Business or Creator account, via Meta's official Graph API.</p>
+</div>
+
+<ul class="toc">
+  <li><a href="#setup">One-time setup</a></li>
+  <li><a href="#basics">Window &amp; menu bar</a></li>
+  <li><a href="#schedule">Schedule</a></li>
+  <li><a href="#posts">Posts</a></li>
+  <li><a href="#calendar">Calendar</a></li>
+  <li><a href="#analytics">Analytics</a></li>
+  <li><a href="#hashtags">Hashtags</a></li>
+  <li><a href="#discover">Discover</a></li>
+  <li><a href="#inbox">Inbox</a></li>
+  <li><a href="#settings">Settings</a></li>
+  <li><a href="#troubleshooting">Troubleshooting</a></li>
+  <li><a href="#limits">Limits &amp; good to know</a></li>
+</ul>
+
+<h2 id="what">What InstaBar does — and doesn't</h2>
+<div class="grid">
+  <div class="card"><b>✅ Schedule &amp; publish</b>Photos, carousels, Reels, Videos and Stories — queue them or publish now.</div>
+  <div class="card"><b>✅ Analytics</b>28-day reach, impressions, profile views, clicks, followers, per-post stats, quota.</div>
+  <div class="card"><b>✅ Content calendar</b>Month grid with drag-to-reschedule.</div>
+  <div class="card"><b>✅ Hashtag research</b>Official search + Recent/Top browsers and saved sets.</div>
+  <div class="card"><b>✅ Discover watch list</b>Collect usernames for manual follow research.</div>
+  <div class="card"><b>✅ Reply inbox</b>Comments &amp; DMs with saved-reply templates.</div>
+</div>
+<div class="callout warn"><b>Deliberately not included:</b> auto-follow, mass-DM blasts to strangers, and hashtag engagement robots (auto-like/comment). Meta's Platform Policy prohibits that automation, and the official API exposes no endpoints for it. InstaBar gives you the research and drafting tools — <i>you</i> press the buttons that touch other people.</div>
+
+<h2 id="setup">One-time setup (connect your account)</h2>
+<p>InstaBar talks to Instagram through a <b>Facebook app</b> you own (free, developer mode). You grant permissions once, copy an access token from Meta's Explorer, and paste it into InstaBar. Dev-mode apps only serve <b>your own</b> account — no App Review needed for personal use.</p>
+
+<ul class="flow">
+  <li data-n="1"><b>Create a Facebook app</b>developers.facebook.com/apps → Create App → type <b>Business</b>.</li>
+  <li data-n="2"><b>Grant permissions</b>Graph API Explorer → select your app → Add Permissions → tick the 7 permissions below.</li>
+  <li data-n="3"><b>Generate token</b>Generate Access Token → approve for your own account → copy it (starts with <code>EAA…</code>, 150+ characters).</li>
+  <li data-n="4"><b>Paste &amp; Connect</b>InstaBar → Settings → paste token (+ App ID) → <b>Connect</b>. The app exchanges it for a 60-day token and resolves your account.</li>
+  <li data-n="5"><b>You're ready</b>The header shows <b>Connected @yourname</b>. Start scheduling.</li>
+</ul>
+
+<h3>The 7 permissions to grant</h3>
+<table>
+  <tr><th>Permission</th><th>What it enables</th></tr>
+  <tr><td><code>pages_show_list</code></td><td>List the Pages you manage</td></tr>
+  <tr><td><code>pages_read_engagement</code></td><td>Read your Page and its linked Instagram account</td></tr>
+  <tr><td><code>instagram_basic</code></td><td>Read profile details and media (Posts tab, Inbox post picker)</td></tr>
+  <tr><td><code>instagram_content_publish</code></td><td>Publish photos, carousels, Reels and Stories</td></tr>
+  <tr><td><code>instagram_manage_insights</code></td><td>Account and post Insights (Analytics tab)</td></tr>
+  <tr><td><code>instagram_manage_comments</code></td><td>Read, reply to, hide and delete comments</td></tr>
+  <tr><td><code>instagram_manage_messages</code></td><td>Read and reply to direct messages</td></tr>
+</table>
+
+<div class="callout"><b>Explorer click-by-click:</b> open <a href="https://developers.facebook.com/tools/explorer/" target="_blank" rel="noopener">developers.facebook.com/tools/explorer</a> → top-left app picker → your app → <b>Add Permissions</b> → search each name above and tick it → <b>Generate Access Token</b> → approve the dialogs for your account → copy the whole token. Then in InstaBar: <b>Settings</b> → paste into <i>Access token</i> → add your <i>App ID</i> (from the app dashboard; App Secret optional but enables the 60-day exchange) → <b>Connect</b>.</div>
+
+<div class="callout warn"><b>Permissions are baked into the token at issuance.</b> If you add a permission later, you must generate a <b>new</b> token and re-Connect — an old token never picks it up.</div>
+
+<h2 id="basics">The window &amp; the menu bar</h2>
+<div class="grid">
+  <div class="card"><b>Move / resize</b>Drag the title bar to move; pull any edge or corner to stretch — like any normal macOS app.</div>
+  <div class="card"><b>Close</b>The red button closes the <i>window</i>; InstaBar keeps running so the scheduler still fires.</div>
+  <div class="card"><b>Menu bar icon</b>Click the camera icon in the menu bar → <b>Open InstaBar</b> (<kbd>⌘</kbd><kbd>O</kbd>) or <b>Quit InstaBar</b> (<kbd>⌘</kbd><kbd>Q</kbd>).</div>
+  <div class="card"><b>Start at login</b>System Settings → General → Login Items → add InstaBar. Keep in Dock: right-click Dock icon → Options → Keep in Dock.</div>
+</div>
+<div class="callout warn"><b>The scheduler only runs while InstaBar is running.</b> If you quit, queued posts wait until you launch it again (the header shows <i>scheduler paused</i>).</div>
+
+<h2 id="schedule">Schedule — create &amp; auto-publish posts</h2>
+<figure>
+  <img src="shots/schedule.png" alt="Schedule tab with All / Queue / Published filters and the New Post button">
+  <figcaption>The Schedule tab — filter with <b>All / Queue / Published</b>, then create a post with <b>+ New Post</b>.</figcaption>
+</figure>
+
+<h3>How to schedule a post</h3>
+<ol class="steps">
+  <li>Open <b>Schedule</b> → click <b>+ New Post</b>.</li>
+  <li>Pick the <b>Type</b>: photo, carousel, Reel, video, or Story.</li>
+  <li>Add media — <b>Choose File…</b> uploads straight from disk (photos, videos, Reels, Stories), or paste a public URL for photos. Carousels combine multiple files.</li>
+  <li>Write the <b>caption</b> (counter shows <code>n / 2200</code>).</li>
+  <li>Set the <b>fire time</b> with the date &amp; time picker. The scheduler checks the queue every 15 seconds and publishes when the time arrives.</li>
+  <li>Optionally pick <b>Append a saved set on save</b> — your saved hashtags are deduplicated and appended (up to 30 tags, 2,200-char safe) at save time. Sets are managed in the Hashtags tab.</li>
+  <li>Choose <b>Schedule</b> (queues it), <b>Save Draft</b> (keeps editing later), or <b>Publish Now</b> (goes immediately).</li>
+</ol>
+
+<div class="callout"><b>Managing the queue:</b> use the <b>All / Queue / Published</b> segmented filter to see everything, only what's waiting, or what already went out. Hover a row to delete it (with confirmation). The header shows how many posts are scheduled.</div>
+
+<h2 id="posts">Posts — browse what's already live</h2>
+<figure>
+  <img src="shots/posts.png" alt="Posts tab showing three carousel posts with thumbnails, captions, dates and like/comment counts">
+  <figcaption>The Posts tab — live media from your account: thumbnail, type badge, caption, date, likes &amp; comments, and one-click <b>Open in Instagram</b>.</figcaption>
+</figure>
+<ol class="steps">
+  <li>Open <b>Posts</b> — your recent media loads automatically (fetched live from the Graph API, never cached).</li>
+  <li>Use the <b>↻ refresh</b> button (top right) to re-fetch after publishing.</li>
+  <li>Click <b>Open in Instagram</b> on any card to jump to the real post.</li>
+</ol>
+
+<h2 id="calendar">Calendar — your content plan at a glance</h2>
+<figure>
+  <img src="shots/calendar.png" alt="Calendar tab showing December 2026 with today highlighted and a day detail list">
+  <figcaption>The Calendar tab — a month grid with status dots; the day list below shows what's scheduled.</figcaption>
+</figure>
+<ol class="steps">
+  <li>Step months with <b>‹ ›</b>; jump back to <b>Today</b> any time.</li>
+  <li>Days with scheduled posts show a count/dot — click a day to see its posts underneath.</li>
+  <li><b>Drag a post from the day list onto another day</b> to reschedule it (hint shown top-right).</li>
+  <li><b>Show all</b> clears the day filter and lists everything.</li>
+</ol>
+
+<h2 id="analytics">Analytics — reach, trends &amp; quota</h2>
+<figure>
+  <img src="shots/analytics.png" alt="Analytics tab with metric picker, stat cards, trend area and a permission hint">
+  <figcaption>The Analytics tab — pick a <b>Metric</b>, read the stat cards (latest 28 days), the 28-day <b>Trend</b> chart, the publishing quota bar, and per-post stats. <i>(Shown here with a token that's missing <code>instagram_manage_insights</code> — see Troubleshooting.)</i></figcaption>
+</figure>
+<ol class="steps">
+  <li>Open <b>Analytics</b> and pick a <b>Metric</b>: Reach, Impressions, Profile Views, Clicks, or Followers.</li>
+  <li>The cards show the latest 28-day value; the <b>Trend</b> panel charts it over the last 28 days.</li>
+  <li>The <b>Publishing quota (24h rolling)</b> bar shows <code>used / 100</code> — Meta's hard limit for posts per rolling 24 hours.</li>
+  <li><b>Recent posts</b> lists per-post Likes, Comments, Shares and Reach.</li>
+  <li>Hit <b>↻ Refresh</b> to re-fetch; come back after a day of activity to see the trend fill in.</li>
+</ol>
+
+<h2 id="hashtags">Hashtags — research &amp; saved sets</h2>
+<figure>
+  <img src="shots/hashtags.png" alt="Hashtags tab with search field and saved sets section">
+  <figcaption>The Hashtags tab — search a tag, browse Recent/Top media, and save winners into sets.</figcaption>
+</figure>
+<ol class="steps">
+  <li>Type a tag (no <code>#</code> needed) and press <b>Search</b>.</li>
+  <li>Browse results; switch between <b>Recent</b> and <b>Top</b> media to judge a tag's quality and fit.</li>
+  <li>Pick a <b>Save to set</b> destination and click <b>Save #tag</b> — or create a <b>New set</b> first.</li>
+  <li>Saved sets appear under <b>Saved sets</b> with their tag counts; reuse them in the Schedule editor (caption appender) and the Discover tab.</li>
+</ol>
+
+<h2 id="discover">Discover — build a follow-research watch list</h2>
+<figure>
+  <img src="shots/discover.png" alt="Discover tab with source picker and watch list filters">
+  <figcaption>The Discover tab — collect usernames from four sources, then track them in the watch list (New → Followed → Archived).</figcaption>
+</figure>
+<ol class="steps">
+  <li>Choose a <b>Source</b>:
+    <ul>
+      <li><b>Tag search</b> — search a hashtag, pick <b>Recent</b> or <b>Top</b> media, collect usernames.</li>
+      <li><b>Saved set</b> — choose one of your hashtag sets; collects from up to 5 tags (Top media).</li>
+      <li><b>Your commenters</b> — pulls usernames from comments on your last 12 posts (people who already engaged with you).</li>
+      <li><b>Paste list</b> — one username per line (commas and <code>@</code> prefixes accepted).</li>
+    </ul>
+  </li>
+  <li>Click <b>⊕ Collect into watch list</b>.</li>
+  <li>Work through the <b>Watch list</b> filters: <b>All / New / Followed / Archived</b>. Each entry keeps the username, first-seen date, profile link, and status — saved locally.</li>
+  <li><b>Following happens manually in the Instagram app</b> — the official API has no follow endpoint, and InstaBar doesn't simulate one. Mark people Followed as you go.</li>
+</ol>
+
+<h2 id="inbox">Inbox — comments, DMs &amp; saved replies</h2>
+<figure>
+  <img src="shots/inbox.png" alt="Inbox tab in Comments mode with post picker, refresh and templates buttons">
+  <figcaption>The Inbox tab — <b>Comments</b> and <b>Direct Messages</b> panes, plus the <b>Templates</b> (saved replies) library.</figcaption>
+</figure>
+
+<h3>Replying to comments</h3>
+<ol class="steps">
+  <li>Open <b>Inbox</b> → <b>Comments</b> → pick a post in the <b>Post</b> dropdown (it lists your media).</li>
+  <li>Each comment shows <code>@username</code>, time, and the text. Click the <b>↩ reply</b> button to open a reply field.</li>
+  <li>Type your reply — optionally insert a saved reply with the <b>⚡ bolt</b> menu — then <b>Send</b> (<kbd>⌘</kbd><kbd>↩</kbd>).</li>
+  <li>The <b>⋯</b> menu on each comment offers <b>Hide comment</b>, <b>Unhide comment</b>, and <b>Delete comment</b>.</li>
+</ol>
+
+<h3>Replying to DMs</h3>
+<ol class="steps">
+  <li>Switch to <b>Direct Messages</b> — conversations appear in the sidebar (people who messaged you).</li>
+  <li>Click a conversation to read the thread.</li>
+  <li>Type a reply at the bottom — insert a saved reply with the <b>⚡</b> menu — then <b>Send</b> (<kbd>⌘</kbd><kbd>↩</kbd>).</li>
+</ol>
+
+<h3>Saved replies (templates)</h3>
+<ol class="steps">
+  <li>Click <b>Templates</b> in the Inbox toolbar → <b>+ New Template</b>.</li>
+  <li>Write the template. Placeholders: <code>{name}</code> becomes the person's username, <code>{post}</code> becomes the post preview.</li>
+  <li>Insert from any reply field via the <b>⚡</b> menu — placeholders resolve instantly. <b>You still press Send</b>: replies only ever go to people who commented on or messaged you.</li>
+</ol>
+
+<h2 id="settings">Settings — connection, permissions &amp; data</h2>
+<figure>
+  <img src="shots/settings.png" alt="Settings tab with connection fields, account details, permission checklist and API version">
+  <figcaption>The Settings tab — connection (top), account, the 7-permission checklist, Graph API version, and data controls.</figcaption>
+</figure>
+
+<h3>Connect / refresh your token</h3>
+<ol class="steps">
+  <li>Paste the Explorer token into <b>Access token</b>.</li>
+  <li>Add your <b>App ID</b> (from developers.facebook.com/apps → your app → Settings → Basic). With an App ID (and Secret, if the app requires it), InstaBar exchanges the short-lived token for a <b>60-day token</b>. Without it, the token keeps its original short life.</li>
+  <li>Click <b>Connect</b>. On success the right side shows <b>Connected @yourname</b>, your Instagram and Page appear under <b>Account</b>, and the token expiry date is listed.</li>
+  <li>Re-run <b>Connect</b> with a fresh Explorer token <b>before</b> the expiry date to keep things alive — or when you've granted new permissions.</li>
+  <li><b>Open Graph API Explorer</b> links straight to the token tool. <b>Re-resolve</b> re-detects your Page/Instagram; <b>Save ID</b> locks a manually entered Instagram user ID.</li>
+</ol>
+
+<h3>Other sections</h3>
+<ul>
+  <li><b>Permissions to grant…</b> — the checklist of the 7 permissions with plain-English descriptions (shown green when granted on the current token).</li>
+  <li><b>Graph API version</b> — defaults to <code>v27.0</code>. When Meta retires a version (they ship one every quarter), update it here. <a href="https://developers.facebook.com/documentation/development/graph-api/changelog" target="_blank" rel="noopener">Changelog</a>.</li>
+  <li><b>Data controls</b> — <b>Clear queue &amp; drafts</b> and <b>Forget token &amp; account</b> (with confirmation). Everything lives in <code>~/Library/Application Support/InstaBar/</code>; the token is a <code>0600</code> file there. Revoking access externally: Facebook → Settings → Business Integrations.</li>
+</ul>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+  <tr><th>Symptom / error</th><th>Cause</th><th>Fix</th></tr>
+  <tr>
+    <td><code>(code 10) Application does not have permission</code> on Posts/Inbox, or header shows <i>instagram_basic missing</i></td>
+    <td>Token lacks <code>instagram_basic</code></td>
+    <td>Explorer → Add Permissions → tick <code>instagram_basic</code> → generate a <b>new</b> token → re-Connect. Permissions are fixed at issuance — old tokens never pick them up.</td>
+  </tr>
+  <tr>
+    <td><i>No insights returned. Check instagram_manage_insights permission.</i> (red text on Analytics)</td>
+    <td>Token lacks <code>instagram_manage_insights</code></td>
+    <td>Grant it in the Explorer (or dashboard → Permissions and features), generate a new token, re-Connect, then hit Refresh on Analytics.</td>
+  </tr>
+  <tr>
+    <td><code>(code 2500) Unknown path components: /me/accounts</code></td>
+    <td>Instagram Login (IG user) token has no Page list</td>
+    <td>InstaBar detects this and resolves your account from <code>/me</code> automatically — usually no action needed. If account resolution still fails, re-Connect with a token from the Explorer.</td>
+  </tr>
+  <tr>
+    <td><code>(code 12) … username field is deprecated</code></td>
+    <td>Meta removed <code>username</code> from <code>/me</code></td>
+    <td>Harmless — the app retries without it and falls back to the display name.</td>
+  </tr>
+  <tr>
+    <td><code>(code 190) malformed token</code> / random rejections after a paste</td>
+    <td>Token truncated or garbled in the clipboard</td>
+    <td>Paste the <b>whole</b> token (starts <code>EAA…</code>, 150+ characters) — don't cut it short. Re-copy from the Explorer if unsure, then re-Connect.</td>
+  </tr>
+  <tr>
+    <td>Everything worked yesterday, now fails</td>
+    <td>60-day token expired (or revoked)</td>
+    <td>Settings shows the expiry date. Generate a fresh token and re-Connect. Revoke anytime: Facebook → Settings → Business Integrations.</td>
+  </tr>
+  <tr>
+    <td>Scheduled post didn't publish</td>
+    <td>App wasn't running at fire time, quota hit, or bad media</td>
+    <td>Keep InstaBar running (login item). Check the quota bar in Analytics (100/24h). Check the post's status in Schedule → Published/All.</td>
+  </tr>
+  <tr>
+    <td>Post thumbnail missing</td>
+    <td>Meta no longer returns <code>media_url</code> on some accounts</td>
+    <td>Cosmetic only — the post itself is listed fine.</td>
+  </tr>
+</table>
+
+<div class="callout"><b>Still stuck?</b> The header line (right side) shows the last operation's status — it usually names the failing step. Re-Connect is always safe: it validates, exchanges, and re-resolves your account in one click.</div>
+
+<h2 id="limits">Limits &amp; good to know</h2>
+<ul>
+  <li><b>Publishing quota:</b> 100 posts per rolling 24 hours (Meta's <code>content_publishing_limit</code>) — shown live in Analytics.</li>
+  <li><b>Containers expire:</b> a created post container must publish within 24 hours. InstaBar creates and publishes immediately at fire time, so this never bites.</li>
+  <li><b>Media specs:</b> photos ≤ 8 MB via URL; Reels ≤ 3 min / ~1 GB typical. Video processing can take a while — the app polls up to 3 minutes.</li>
+  <li><b>Token life:</b> short-lived tokens die in ~1 hour; the 60-day exchange needs your App ID (+ Secret when the app requires one). Re-Connect before the shown expiry.</li>
+  <li><b>API version:</b> <code>v27.0</code> by default — bump it in Settings when Meta retires it.</li>
+  <li><b>Account type:</b> requires a <b>professional</b> Instagram account (Business or Creator — free to convert to and from personal).</li>
+  <li><b>Your data:</b> nothing leaves your Mac except calls to <code>graph.facebook.com</code>. See the <a href="privacy-policy.html">Privacy Policy</a>, <a href="terms.html">Terms of Service</a>, and <a href="data-deletion.html">Data Deletion Instructions</a>.</li>
+</ul>
+
+<footer>
+  InstaBar user guide · screenshots captured from the live app · questions: <a href="mailto:theaussiefounder@gmail.com">theaussiefounder@gmail.com</a><br>
+  <a href="index.html">Home</a> · <a href="privacy-policy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="data-deletion.html">Data deletion</a>
+</footer>
+
+</body>
+</html>
